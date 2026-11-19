@@ -10,17 +10,26 @@ class VisiteurController
     {
         return view('formLogin');
     }
-    public function auth(Request $request){
-        $login=$request->input('login');
-        $pwd=$request->input('pwd');
+
+    public function auth(Request $request)
+    {
+        $login = $request->input('login');
+        $pwd = $request->input('pwd');
 
         $service = new VisiteurService();
-        if ($service->signIn($login, $pwd)){
+        if ($service->signIn($login, $pwd)) {
             return redirect(url('/'));
-        }else{
-            $erreur ="Identifiant ou mot de passe incorrect";
+        } else {
+            $erreur = "Identifiant ou mot de passe incorrect";
             return view('formLogin', compact('erreur'));
         }
 
+    }
+
+    public function logout()
+    {
+        $service= new VisiteurService();
+        $service->signOut();
+        return redirect(url('/connecter'));
     }
 }
