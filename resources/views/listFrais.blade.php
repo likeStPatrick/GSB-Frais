@@ -26,7 +26,7 @@
         <td>{{$frais->nbjustificatifs}}</td>
         <td>{{$frais->montantvalide}}</td>
         <td>{{$frais->id_etat}}</td>
-        <td><a href="{{ url('/') }}" method="POST">modifier</a></td>
+        <td><a href="{{ url('/editerFrais/'.$frais->id_frais) }}" method="POST">modifier</a></td>
             </tr>
         @endforeach
         </tbody>
