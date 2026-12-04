@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use App\Services\VisiteurService;
 use Exception;
 
-class VisiteurController
+class  VisiteurController
 {
     function login()
     {

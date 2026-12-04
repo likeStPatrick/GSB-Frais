@@ -15,14 +15,19 @@ class FraisService
             $liste = Frais::query()->where('id_visiteur', '=', $id_visiteur)->get();
             return $liste;
         } catch (QueryException $exception) {
-            $userMessage = "Impossible d'acceder à la bas de donnée";
+            $userMessage = "Impossible d'acceder à la base de donnée";
             throw new UserException($userMessage, $exception->getMessage(), $exception->getCode());
         }
     }
 
     public function saveFrais($frais)
     {
+        try{
         $frais->save();
+        }catch (QueryException $exception){
+            $userMessage = "Impossible d'acceder à la base de donnée";
+            throw new UserException($userMessage, $exception->getMessage(), $exception->getCode());
+        }
     }
 
     public function getFrais($id)
@@ -31,10 +36,8 @@ class FraisService
             $frais = Frais::query()->find($id);
             return $frais;
         } catch (QueryException $exception) {
-            $userMessage = "Impossible d'acceder à la bas de donnée";
+            $userMessage = "Impossible d'acceder à la base de donnée";
             throw new UserException($userMessage, $exception->getMessage(), $exception->getCode());
         }
     }
-
-
 }

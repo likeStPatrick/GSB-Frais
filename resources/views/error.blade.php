@@ -1,3 +1,4 @@
+
 <p>Désolé une erreur technique empêche le bon fonctionnement du site !</p>
 @if (is_a($expeception,"\App\Exceptions\UserException"))
     <p>{{ $exception->getUserMessage() }}</p>

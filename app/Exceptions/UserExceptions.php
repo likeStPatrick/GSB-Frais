@@ -12,6 +12,7 @@ class UserException extends Exception
         parent::__construct($message);
         $this->code = $code;
         $this->userMessage = $userMessage;
+
     }
 
     public function getUserMessage()
