@@ -1,70 +1,101 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\Frais;
+use App\Models\Etat;
 use App\Services\FraisService;
 use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Session;
 
 class FraisController extends Controller
 {
     //
-    function listFrais(){
+    function listFrais()
+    {
         try {
             $service = new FraisService();
             $id_visiteur = session('id_visiteur');
             $fiches = $service->getListFrais($id_visiteur);
             return view('listFrais', compact('fiches'));
-        }catch (Exception $exception){
+        } catch (Exception $exception) {
             return view('error', compact('exception'));
         }
     }
-    function addFrais(){
+
+    function addFrais()
+    {
         try {
+
             $frais = new Frais();
             $frais->anneemois = date('Y-m');
-            return view('formFrais', compact('frais'));
-        }catch (Exception $exception){
-                return view('error', compact('exception'));
-            }
+            $etats = [new Etat()];
+            $etats[0]->lib_etat = "Création en cours";
+            return view('formFrais', compact('frais', 'etats'));
+        } catch (Exception $exception) {
+            return view('error', compact('exception'));
+        }
     }
+
     function validFrais(Request $request)
     {
-        try{
-        $service = new FraisService();
-        $id_frais = $request->input('id');
-        if ($id_frais){
-            $frais=$service->getFrais($id_frais);
-        }else{
-            $frais =new Frais();
+        try {
+            $service = new FraisService();
+            $id_frais = $request->input('id');
+            if ($id_frais) {
+                $frais = $service->getFrais($id_frais);
+                $frais->id_etat = $request->input('etat');
+            } else {
+                $frais = new Frais();
+                $frais->id_etat = 2;
 
-        }
+            }
 
-        $frais->id_visiteur = session('id_visiteur');
-        $frais->anneemois = $request->input('mois');
-        $frais->nbjustificatifs =$request->input('nbjustif');
-        $frais->montantvalide =$request->input('valide');
-        $frais->id_etat =$request->input('etat');
-        $frais->datemodification = date("Y-m-d");
+            $frais->id_visiteur = session('id_visiteur');
+            $frais->anneemois = $request->input('mois');
+            $frais->nbjustificatifs = $request->input('nbjustif');
+            $frais->montantvalide = $request->input('valide');
+            $frais->titre = $request->input('titre');
+            $frais->datemodification = date("Y-m-d");
 
 
-        $service->saveFrais($frais);
+            $service->saveFrais($frais);
 
-        return redirect('listerFrais');
-        }catch (Exception $exception){
+            return redirect('listerFrais');
+        } catch (Exception $exception) {
             return view('error', compact('exception'));
         }
     }
 
-    function editFrais($id){
-        try{
-        $service =new FraisService();
-        $frais = $service->getFrais($id);
-        return view('formFrais', compact ('frais'));
+    function editFrais($id)
+    {
+        try {
+            $erreur = Session::get('erreur');
+            Session::remove('erreur');
+            $service = new FraisService();
+            $frais = $service->getFrais($id);
+            $etats = $service->getListEtats();
+            return view('formFrais', compact('frais', 'etats', 'erreur'));
 
-    }catch (Exception $exception){
+        } catch (Exception $exception) {
             return view('error', compact('exception'));
-}
+        }
     }
+    function removeFrais($id)
+    {
+        try {
+            $service = new FraisService();
+            $service->deleteFrais($id);
+            return redirect('/listerFrais');
+        } catch (Exception $exception) {
+            if ($exception->getCode() == 23000) {
+                Session::put('erreur', $exception->getUserMessage());
+                return redirect(url('/editerFrais/' . $id));
+            } else {
 
+                return view('error', compact('exception'));
+            }
+        }
+    }
 }
