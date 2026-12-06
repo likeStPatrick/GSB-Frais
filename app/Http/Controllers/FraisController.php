@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Session;
 class FraisController extends Controller
 {
     //
-    function listFrais()
+    public function listFrais()
     {
         try {
             $service = new FraisService();
@@ -24,7 +24,8 @@ class FraisController extends Controller
         }
     }
 
-    function addFrais()
+
+    public function addFrais()
     {
         try {
 
@@ -38,7 +39,7 @@ class FraisController extends Controller
         }
     }
 
-    function validFrais(Request $request)
+    public function validFrais(Request $request)
     {
         try {
             $service = new FraisService();
@@ -68,7 +69,8 @@ class FraisController extends Controller
         }
     }
 
-    function editFrais($id)
+
+    public function editFrais($id)
     {
         try {
             $erreur = Session::get('erreur');
@@ -82,7 +84,7 @@ class FraisController extends Controller
             return view('error', compact('exception'));
         }
     }
-    function removeFrais($id)
+    public function removeFrais($id)
     {
         try {
             $service = new FraisService();
@@ -98,4 +100,5 @@ class FraisController extends Controller
             }
         }
     }
+
 }
