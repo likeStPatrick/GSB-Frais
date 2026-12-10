@@ -15,6 +15,12 @@
                 </div>
             </div>
             <div class="form-group">
+                <label class="col-md-3">Titre</label>
+                <div class="col-md-6">
+                    <input type="text" name="titre" class="form-control"  value="{{ $frais->titre }}">
+                </div>
+            </div>
+            <div class="form-group">
                 <label class="col-md-3">Montant saisi</label>
                 <div class="col-md-6">
                     <input type="number" name="total" class="form-control " min="0" step="0.01" value="" disabled>
@@ -40,13 +46,27 @@
             <div class="form-group">
                 <label class="col-md-3">Etat</label>
                 <div class="col-md-6">
-                    <input type="number" name="etat" class="form-control" min="1" max="4" value="{{$frais->id_etat}}" required>
+                    <select name="id_etat" class="form-control">
+                        @foreach($etats as $etat)
+                            <option value="{{ $etat->id_etat }}" @selected($frais->id_etat == $etat->id_etat)>
+                                {{ $etat->lib_etat }}
+                            </option>
+                        @endforeach
+                    </select>
                 </div>
             </div>
             <hr>
             <div class="d-flex gap-2">
                 <button type="submit" class="btn btn-primary px-3">Valider</button>
                 <button type="reset" class="btn btn-secondary px-3">Annuler</button>
+                @if($frais->id_frais)
+                <a href="{{ url('/supprimerFrais/'.$frais->id_frais) }}"
+                   id="suppr" class="btn btn-danger ms-auto"
+                   onclick="return confirm('Supprimer cette fiche de frais ?')">
+                    Supprimer
+                </a>
+                    @endif
+
             </div>
         </div>
     </form>
