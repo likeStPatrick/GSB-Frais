@@ -1,6 +1,6 @@
 @extends('layout.master')
 @section('content')
-</header>
+
 <div>
     <h1>Frais Hors Forfait de la fiche : {{ $frais->anneemois }} /</h1>
 
@@ -24,7 +24,7 @@
         <td>{{$fraisHF->date_fraishorsforfait}}</td>
         <td>{{$fraisHF->lib_fraishorsforfait}}</td>
         <td>{{$fraisHF->montant_fraishorsforfait}}</td>
-        <td><a href="{{ url('/editerFraisHF/'.$fraisHF->id_fraishorsforfait) }}"  title="Modifier"><i class="bi bi-pencil"></i></a></a></td>
+        <td><a href="{{ route('editFraisHF',$fraisHF->id_fraishorsforfait) }}"  title="Modifier"><i class="bi bi-pencil"></i></a></td>
 
         <td class="text-center">
             @if($fraisHF->id_fraishorsforfait)
@@ -48,7 +48,7 @@
 
 
     </table>
-    <a href="{{ url('/ajouterFraisHF/'.$frais->id_frais) }}" id="ajout" class="btn btn-primary">Ajouter</a>
+    <a href="{{ url('/addFraisHF/'.$frais->id_frais) }}" id="ajout" class="btn btn-primary">Ajouter</a>
     <a href="{{ url('/listerFrais') }}" id="retour" class="btn btn-secondary">Retour</a>
 
     </div>

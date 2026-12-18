@@ -8,6 +8,7 @@ use App\Services\FraisHFService;
 use Illuminate\Http\Request;
 use App\Models\Frais;
 use Exception;
+use Illuminate\Support\Facades\Session;
 
 class FraisHFController extends Controller
 {
@@ -32,8 +33,9 @@ class FraisHFController extends Controller
         try {
             ;
             $fraisHF=new FraisHF();
-            $fraisHF->date_fraishorsforfait = date('d-m-Y');
-            return view('formFraisHF',compact('fraisHF','id'));
+
+            //$fraisHF->date_fraishorsforfait = date('Y-m-d');
+            return view('formFraisHF',compact('id','fraisHF'));
 
         } catch (Exception $exception) {
             return view('error', compact('exception'));
@@ -44,6 +46,15 @@ class FraisHFController extends Controller
     public function editFraisHF($idHF)
     {
         try {
+            $service=new FraisHFService();
+            $fraisHF=$service->getFraisHF($idHF);
+            if(!$fraisHF){
+                return redirect('/listerFrais')->with('erreur', 'Frais hors forfait introuvable.');
+            }
+                $id = $fraisHF->id_frais;
+
+
+            return view('formFraisHF',compact('fraisHF','idHF','id'));
 
         } catch (Exception $exception) {
             return view('error', compact('exception'));
@@ -53,30 +64,45 @@ class FraisHFController extends Controller
 
     public function validFraisHF(Request $request)
     {
-        $service = new FraisHFService();
-        $frais=new Frais();
-        $id = $request->input('id');
-        $idHF = $request->input('idHF');
         try {
-            if($idHF) {
-                $fraisHF= $service->getFraisHF($idHF);
-            }else{
+            $serviceHF = new FraisHFService();
+            $idHF = $request->input('idHF');
+            $id= $request->input('id');
+
+            if ($idHF) {
+                $fraisHF = $serviceHF->getFraisHF($idHF);
+            } else {
                 $fraisHF = new FraisHF();
-                $fraisHF->id_frais =$id;
+                $fraisHF->id_frais = $id;
             }
+
             $fraisHF->date_fraishorsforfait = $request->input('date');
             $fraisHF->lib_fraishorsforfait = $request->input('libelle');
             $fraisHF->montant_fraishorsforfait = $request->input('montant');
-            $service->saveFraisHF($fraisHF);
-            return redirect(route('listerFraisHF', $fraisHF->id_frais),compact('frais'));
 
+            $serviceHF->saveFraisHF($fraisHF);
 
+            return redirect('/listerFraisHF/' . $fraisHF->id_frais);
         } catch (Exception $exception) {
             return view('error', compact('exception'));
         }
+    }
+    public function removeFraisHF($idFraisHF){
+        try {
+            $service = new FraisHFService();
+            $service->deleteFraisHF($idFraisHF);
+            return back();
+        } catch (Exception $exception) {
+            if ($exception->getCode() == 23000) {
+                Session::put('erreur', $exception->getUserMessage());
+                return back();
+            } else {
+
+                return view('error', compact('exception'));
+            }
+        }
 
     }
-
 
 
 }

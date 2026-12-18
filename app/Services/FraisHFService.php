@@ -53,7 +53,7 @@ class FraisHFService
     {
         try {
             $fraisHF = FraisHF::query()->find($idHF);
-            if($fraisHF){
+            if ($fraisHF){
                 $fraisHF->delete();
             }
 

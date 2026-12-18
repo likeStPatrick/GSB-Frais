@@ -41,12 +41,14 @@ class FraisController extends Controller
 
     public function validFrais(Request $request)
     {
+
         try {
+
             $service = new FraisService();
             $id_frais = $request->input('id');
             if ($id_frais) {
                 $frais = $service->getFrais($id_frais);
-                $frais->id_etat = $request->input('etat');
+                $frais->id_etat = $request->input('id_etat');
             } else {
                 $frais = new Frais();
                 $frais->id_etat = 2;

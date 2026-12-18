@@ -31,7 +31,7 @@
         <td>{{$frais->nbjustificatifs}}</td>
         <td>{{$frais->montantvalide}}</td>
         <td>{{ $frais->lib_etat }}</td>
-        <td><a href="{{ url('/editerFrais/'.$frais->id_frais) }}" method="POST">modifier</a></td>
+        <td><a href="{{ url('/editerFrais/'.$frais->id_frais) }}" >modifier</a></td>
 
             </tr>
         @endforeach
@@ -41,8 +41,6 @@
 
     </table>
 
-
-        <p><a href="{{ url('/listerFraisHF/'.$frais->id_frais=1) }}">Hors forfait</a></p>
 
 </div>
 @endsection
